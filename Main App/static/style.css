@@ -179,3 +179,14 @@ div[role="menuitem"] {
   background-color: #181D2A !important;
   color: #fff;
 }
+
+.stForm label,
+.stForm label p,
+[data-testid="stWidgetLabel"] p {
+  color: #e2e8f0 !important;
+}
+
+.stForm input {
+  color: #111827 !important;
+  background-color: #f8fafc !important;
+}

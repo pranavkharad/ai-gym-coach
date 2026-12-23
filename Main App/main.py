@@ -115,6 +115,7 @@ def main():
 
                 st.session_state.last_notified_sets_completed = 0
                 st.session_state.last_notified_workout_complete = False
+                st.session_state.workout_completed = False
                 st.rerun()
         else:
             exercise = st.session_state.get("exercise_type")
@@ -195,8 +196,9 @@ def main():
     st.title("AI Gym Coach by Pranav Kharad")
     st.markdown("#### Real-time pose detection with proactive AI voice coaching")
  
-    if st.session_state.get("audio_to_play"):
-        autoplay_audio(st.session_state.audio_to_play)
+    audio_bytes = st.session_state.pop("audio_to_play", None)
+    if audio_bytes:
+        autoplay_audio(audio_bytes)
 
     if st.session_state.get("coach_feedback"):
         st.markdown("")

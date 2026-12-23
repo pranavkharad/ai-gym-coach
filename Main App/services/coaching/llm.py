@@ -37,11 +37,16 @@ class LLMCoach:
 
         for model_name in candidates:
             try:
-                response = self.client.chat.completions.create(
-                    model=model_name,
-                    messages=messages,
-                    temperature=0.4,
-                )
+                kwargs = {
+                    "model": model_name,
+                    "messages": messages,
+                    "temperature": 0.4,
+                    "max_completion_tokens": 256,
+                }
+                if "gpt-oss" in model_name:
+                    kwargs["reasoning_effort"] = "low"
+
+                response = self.client.chat.completions.create(**kwargs)
                 text = (response.choices[0].message.content or "").strip()
                 if text:
                     self.active_model = model_name
