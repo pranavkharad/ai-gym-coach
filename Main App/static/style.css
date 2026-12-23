@@ -4,11 +4,33 @@
 
 .stApp {
   background-color: #0A0D14;
-  color: #fff;
+  color: #f8fafc;
 }
 
 [data-testid="stSidebar"] {
   background-color: #111520;
+  color: #f8fafc;
+}
+
+[data-testid="stSidebar"] h1,
+[data-testid="stSidebar"] h2,
+[data-testid="stSidebar"] h3,
+[data-testid="stSidebar"] p,
+[data-testid="stSidebar"] label,
+[data-testid="stSidebar"] span,
+[data-testid="stSidebar"] button,
+[data-testid="stMetricValue"],
+[data-testid="stMetricLabel"] {
+  color: #f8fafc !important;
+}
+
+[data-testid="stHeader"] {
+  background-color: #0A0D14 !important;
+}
+
+.stButton button,
+.stDownloadButton button {
+  color: #f8fafc !important;
 }
 
 /* =========================================================
