@@ -77,8 +77,14 @@ class VoicePipeline:
             if now - self.last_spoken_at < 5:
                 return None
             
-        text = self.llm.give_feedback(event, issue)
-        voice = self.tts.speak(text)
+        try:
+            text = self.llm.give_feedback(event, issue)
+            if not text:
+                return None
+            voice = self.tts.speak(text)
+        except Exception as exc:
+            st.warning(f"Voice coaching temporarily unavailable: {type(exc).__name__}")
+            return None
 
         self.last_spoken_at = now
 

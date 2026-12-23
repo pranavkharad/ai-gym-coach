@@ -1,11 +1,24 @@
+import os
+from groq import NotFoundError
 from services.config.workout_config import PROMPT
+
+DEFAULT_MODELS = [
+    "openai/gpt-oss-20b",
+    "openai/gpt-oss-120b",
+]
 
 
 class LLMCoach:
-    def __init__(self, groq_client):
+    def __init__(self, groq_client, model=None):
         self.client = groq_client
         self.history = []
         self.system_prompt = PROMPT
+        env_model = (os.environ.get("GROQ_MODEL") or "").strip()
+        self.models = []
+        for candidate in (model, env_model, *DEFAULT_MODELS):
+            if candidate and candidate not in self.models:
+                self.models.append(candidate)
+        self.active_model = self.models[0]
 
     def give_feedback(self, event, issue):
         prompt = f"Event: {event}"
@@ -19,14 +32,26 @@ class LLMCoach:
             {"role": "user", "content": prompt}
         ]
 
-        response = self.client.chat.completions.create(
-            model="llama-3.3-70b-versatile",
-            messages=messages,
-            temperature=0.4,
-        )
+        candidates = [self.active_model] + [m for m in self.models if m != self.active_model]
+        last_error = None
 
-        text = response.choices[0].message.content.strip()
-        self.history.append({"role": "assistant", "content": text})
+        for model_name in candidates:
+            try:
+                response = self.client.chat.completions.create(
+                    model=model_name,
+                    messages=messages,
+                    temperature=0.4,
+                )
+                text = (response.choices[0].message.content or "").strip()
+                if text:
+                    self.active_model = model_name
+                    self.history.append({"role": "assistant", "content": text})
+                    return text
+            except NotFoundError as exc:
+                last_error = exc
+                continue
 
-        return text
+        if last_error is not None:
+            raise last_error
+        return ""
     

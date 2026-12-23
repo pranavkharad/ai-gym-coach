@@ -10,7 +10,7 @@ A real-time AI-powered gym trainer built with **Streamlit**, **MediaPipe Pose**,
   - Biceps Curls (Dumbbell) (elbow angle, shoulder stability, swing detection)
   - Shoulder Press (elbow angle, arm extension, back arch)
   - Lunges (front knee angle, torso angle, balance status)
-- **Proactive AI Voice Coaching** powered by Groq (`llama-3.3-70b-versatile`) and text-to-speech (`gTTS`).
+- **Proactive AI Voice Coaching** powered by Groq (`openai/gpt-oss-20b` with fallback to `openai/gpt-oss-120b`) and text-to-speech (`gTTS`).
 - **Live Session Goal Tracking** with a real-time progress bar toward target sets and reps.
 - **Progress Analytics Dashboard** featuring KPI cards (total reps, total sets, estimated calories burned, active streak), reps-by-exercise bar chart, daily reps trend chart, exercise filter, and CSV export.
 - **Multi-User SQLite Persistence** with quick user switching.
