@@ -20,12 +20,12 @@ A real-time AI-powered gym trainer built with **Streamlit**, **MediaPipe Pose**,
 
 ```text
 ai-gym-coach/
+├── .python-version              # Pinned Python 3.11 for Streamlit Cloud
+├── packages.txt                 # System packages (OpenCV / GLib)
+├── requirements.txt             # Python dependencies
 ├── LandingPage/                 # Static HTML/CSS showcase landing page
 └── Main App/
-    ├── .python-version          # Pinned Python 3.11 for Streamlit Cloud
     ├── main.py                  # Streamlit application entrypoint
-    ├── packages.txt             # System packages (OpenCV / GLib)
-    ├── requirements.txt         # Python dependencies
     ├── core/                    # Base exercise interface
     ├── detectors/               # Exercise-specific pose detectors
     ├── ml_models/               # MediaPipe pose landmarker model
@@ -47,7 +47,7 @@ ai-gym-coach/
 cd "Main App"
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -r ../requirements.txt
 export GROQ_API_KEY="your_groq_api_key"
 streamlit run main.py
 ```
